@@ -6,7 +6,7 @@ import Lenis from 'lenis';
 
 import ScrollExpand from './components/ScrollExpand';
 import ScrollStack, { ScrollStackItem } from './components/ScrollStack';
-import { DOWNLOAD_URL } from './config';
+import { useDownloadGuide } from './components/DownloadGuide';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -33,13 +33,16 @@ const Arrow = () => (
   </svg>
 );
 
-const DownloadBtn = ({ className = '', children = 'Download for Windows' }) => (
-  <a className={`dl-btn ${className}`.trim()} href={DOWNLOAD_URL} download>
-    <WinIcon />
-    <span>{children}</span>
-    <Arrow />
-  </a>
-);
+const DownloadBtn = ({ className = '', children = 'Download for Windows' }) => {
+  const openGuide = useDownloadGuide();
+  return (
+    <button type="button" className={`dl-btn ${className}`.trim()} onClick={openGuide}>
+      <WinIcon />
+      <span>{children}</span>
+      <Arrow />
+    </button>
+  );
+};
 
 const FlameSvg = ({ size = 110 }) => (
   <svg className="flame" width={size * 0.75} height={size} viewBox="0 0 24 32" aria-hidden="true">

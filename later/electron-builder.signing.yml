@@ -1,0 +1,41 @@
+# अपनी electron-builder config (electron-builder.yml या package.json के "build") में
+# नीचे के हिस्से merge करो। बाकी config (appId, files, directories...) जैसी है वैसी रखो।
+#
+# ज़रूरी: certificate के बिना भी build चलेगा (unsigned बनेगा).
+# Signing तभी होगी जब नीचे बताए env variables set हों।
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+
+  # ---------- OPTION A: .pfx certificate (OV/EV, किसी CA से खरीदा हुआ) ----------
+  # इसके लिए build से पहले ये env variables set करो (config में कभी password मत लिखो):
+  #   CSC_LINK          = certificate.pfx का path, या base64 string
+  #   CSC_KEY_PASSWORD  = .pfx का password
+  # electron-builder इन्हें अपने-आप पहचानकर exe sign कर देता है, यहाँ कुछ और नहीं चाहिए।
+  # (अगर publisher नाम fix करना हो तो:)
+  # signtoolOptions:
+  #   publisherName: "Your Name or Company"
+
+  # ---------- OPTION B: Azure Trusted Signing (सस्ता, अगर eligible हो) ----------
+  # Azure account बनाकर Trusted Signing account + certificate profile बनाओ, फिर
+  # नीचे की lines uncomment करो और अपनी values भरो.
+  # Env variables: AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET
+  # azureSignOptions:
+  #   publisherName: "Your Name or Company"      # certificate पर जो नाम है वही
+  #   endpoint: "https://eus.codesigning.azure.net"  # अपने region का endpoint
+  #   certificateProfileName: "YOUR_PROFILE"
+  #   codeSigningAccountName: "YOUR_ACCOUNT"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  # हर release में एक ही filename, ताकि website का latest/download link कभी न बदले
+  artifactName: "Community-Setup.${ext}"
+
+# GitHub Releases पर auto-upload चाहिए तो:
+# publish:
+#   provider: github
+#   owner: divyanshmishra01
+#   repo: REPO_NAME
